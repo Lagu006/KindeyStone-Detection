@@ -1,0 +1,44 @@
+{
+  "name": "kidney-stone-clarity-mean",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "install": "npm install --prefix backend && npm install --prefix frontend",
+    "backend": "npm run server --prefix backend",
+    "backend:dev": "npm run server:dev --prefix backend",
+    "frontend": "npm run dev --prefix frontend",
+    "frontend:build": "npm run build --prefix frontend",
+    "dev": "concurrently \"npm run backend:dev\" \"npm run frontend\"",
+    "dev:full": "concurrently \"npm run backend:dev\" \"npm run frontend\""
+  },
+  "dependencies": {
+    "@angular/animations": "^19.2.15",
+    "@angular/common": "^19.2.15",
+    "@angular/compiler": "^19.2.15",
+    "@angular/core": "^19.2.15",
+    "@angular/forms": "^19.2.15",
+    "@angular/platform-browser": "^19.2.15",
+    "@angular/router": "^19.2.15",
+    "bcryptjs": "^3.0.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.18.0",
+    "multer": "^2.0.2",
+    "rxjs": "^7.8.2",
+    "tslib": "^2.8.1",
+    "zone.js": "^0.15.1"
+  },
+  "devDependencies": {
+    "@angular-devkit/build-angular": "^19.2.15",
+    "@angular/cli": "^19.2.15",
+    "@angular/compiler-cli": "^19.2.15",
+    "@types/express": "^5.0.3",
+    "@types/node": "^22.16.5",
+    "concurrently": "^9.2.1",
+    "nodemon": "^3.1.10",
+    "typescript": "^5.7.3"
+  }
+}

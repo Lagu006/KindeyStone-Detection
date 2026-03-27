@@ -1,0 +1,119 @@
+<div class="dashboard-shell">
+  <header class="dashboard-header">
+    <div>
+      <p class="eyebrow">Authenticated workspace</p>
+      <h1>Kidney Stone Clarity</h1>
+      <p class="subtitle">Signed in as {{ user()?.name }} · {{ user()?.email }}</p>
+    </div>
+    <button type="button" class="secondary" (click)="logout()">Logout</button>
+  </header>
+
+  <main class="dashboard-grid">
+    <section class="panel upload-panel">
+      <div class="section-head">
+        <div>
+          <h2>Upload and analyze</h2>
+          <p>Angular sends the image to Express, which stores the file and writes analysis data to MongoDB.</p>
+        </div>
+      </div>
+
+      <label class="upload-zone">
+        <input type="file" accept="image/*" (change)="onFileSelected($event)">
+        <strong>Choose scan image</strong>
+        <span>Select a CT or ultrasound image to send through the full API flow.</span>
+      </label>
+
+      @if (selectedFile()) {
+        <div class="preview-card">
+          @if (previewUrl()) {
+            <img [src]="previewUrl()" alt="Selected image preview">
+          }
+          <div>
+            <p class="file-name">{{ selectedFile()?.name }}</p>
+            <p class="file-meta">Size: {{ ((selectedFile()?.size || 0) / 1024).toFixed(1) }} KB</p>
+            <button type="button" class="primary" [disabled]="uploading()" (click)="uploadAndAnalyze()">
+              {{ uploading() ? 'Uploading...' : 'Upload and Analyze' }}
+            </button>
+          </div>
+        </div>
+      }
+
+      @if (status()) {
+        <p class="status">{{ status() }}</p>
+      }
+
+      @if (latest()) {
+        <article class="result-card">
+          <div class="result-top">
+            <div>
+              <h3>Latest result</h3>
+              <p>{{ latest()?.imageName }}</p>
+            </div>
+            <span [class.detected]="latest()?.detected" [class.clear]="!latest()?.detected">
+              {{ latest()?.detected ? 'Stone detected' : 'No stone detected' }}
+            </span>
+          </div>
+
+          <div class="result-grid">
+            <div>
+              <label>Confidence</label>
+              <strong>{{ latest()?.confidence }}%</strong>
+            </div>
+            <div>
+              <label>Stone size</label>
+              <strong>{{ latest()?.stoneSize }}</strong>
+            </div>
+            <div>
+              <label>Location</label>
+              <strong>{{ latest()?.stoneLocation }}</strong>
+            </div>
+            <div>
+              <label>Type</label>
+              <strong>{{ latest()?.stoneType }}</strong>
+            </div>
+          </div>
+
+          @if (latest()?.imageUrl) {
+            <img class="result-image" [src]="latest()?.imageUrl" alt="Uploaded analysis image">
+          }
+
+          <p class="recommendation">{{ latest()?.recommendation }}</p>
+        </article>
+      }
+    </section>
+
+    <aside class="panel history-panel">
+      <h2>Analysis history</h2>
+      <p class="muted">Saved MongoDB records from this account.</p>
+
+      <div class="history-list">
+        @for (item of history(); track item._id) {
+          <article class="history-item">
+            <div class="history-top">
+              <div>
+                <h3>{{ item.imageName }}</h3>
+                <p>{{ item.createdAt | date:'medium' }}</p>
+              </div>
+              <span [class.detected]="item.detected" [class.clear]="!item.detected">
+                {{ item.detected ? 'Detected' : 'Clear' }}
+              </span>
+            </div>
+
+            @if (item.imageUrl) {
+              <img class="thumb" [src]="item.imageUrl" alt="Saved upload preview">
+            }
+
+            <div class="history-grid">
+              <p>Confidence: {{ item.confidence }}%</p>
+              <p>Size: {{ item.stoneSize }}</p>
+              <p>Location: {{ item.stoneLocation }}</p>
+              <p>Type: {{ item.stoneType }}</p>
+            </div>
+          </article>
+        } @empty {
+          <div class="empty">No analysis records yet.</div>
+        }
+      </div>
+    </aside>
+  </main>
+</div>

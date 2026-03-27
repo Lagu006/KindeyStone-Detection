@@ -1,0 +1,59 @@
+<div class="auth-shell">
+  <section class="hero-panel">
+    <p class="eyebrow">Full MEAN stack</p>
+    <h1>Kidney Stone Clarity</h1>
+    <p class="hero-copy">
+      Angular handles the client, Express and Node power the API, MongoDB stores users and scans,
+      and every upload flows through the backend end to end.
+    </p>
+
+    <div class="feature-grid">
+      <article>
+        <h2>Secure auth</h2>
+        <p>JWT login and route protection for dashboard access.</p>
+      </article>
+      <article>
+        <h2>Real uploads</h2>
+        <p>Images are sent to Express with multipart form data.</p>
+      </article>
+      <article>
+        <h2>History</h2>
+        <p>Each analysis is saved in MongoDB and listed in Angular.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="form-panel">
+    <div class="mode-switch">
+      <button type="button" [class.active]="mode() === 'login'" (click)="navigateTo('login')">Login</button>
+      <button type="button" [class.active]="mode() === 'register'" (click)="navigateTo('register')">Register</button>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      @if (mode() === 'register') {
+        <label>
+          <span>Full name</span>
+          <input type="text" formControlName="name" placeholder="Dr. Priya Sharma">
+        </label>
+      }
+
+      <label>
+        <span>Email</span>
+        <input type="email" formControlName="email" placeholder="doctor@example.com">
+      </label>
+
+      <label>
+        <span>Password</span>
+        <input type="password" formControlName="password" placeholder="Enter password">
+      </label>
+
+      @if (message()) {
+        <p class="message">{{ message() }}</p>
+      }
+
+      <button class="submit-button" type="submit" [disabled]="loading()">
+        {{ loading() ? 'Please wait...' : mode() === 'login' ? 'Sign In' : 'Create Account' }}
+      </button>
+    </form>
+  </section>
+</div>

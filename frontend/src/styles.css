@@ -1,0 +1,35 @@
+:root {
+  color-scheme: light;
+  font-family: Arial, Helvetica, sans-serif;
+  --bg: #f4f8fb;
+  --panel: #ffffff;
+  --ink: #112131;
+  --muted: #5a6a79;
+  --line: #d9e4ee;
+  --brand: #0b86d1;
+  --brand-dark: #075d92;
+  --success: #148764;
+  --danger: #c44545;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: linear-gradient(180deg, #ebf5fb 0%, #f8fbfd 100%);
+  color: var(--ink);
+}
+
+body {
+  min-width: 320px;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
